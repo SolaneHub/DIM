@@ -667,6 +667,9 @@
     "AlwaysAutoMods": "诡计和调整模组总会被自动选取。",
     "AnyExotic": "任何异域奖励",
     "AnyExoticDescription": "组合里必须有任意异域装备。",
+    "AnySetBonus": "任意套装加成",
+    "AnySetBonusDescription": "需要来自任一护甲套装的 {{pieces}} 件加成。",
+    "AnySetBonusSelection": "任意 {{pieces}} 件套",
     "Artifice": "诡计",
     "AssumeMasterwork": "假定大师之作",
     "AssumeMasterworkOptions": {
@@ -744,7 +747,6 @@
     "StatMin": "最小值",
     "StatRangeTooltip": "根据当前的上下限设置，存在所选属性值为 {{min}} 至 {{max}} 的配装。双击将下限改为 {{max}}。",
     "StatTotal": "总计：{{total}}",
-    "TierNumber": "T{{tier}}",
     "UnableToAddAllMods": "无法添加所有模组。",
     "UnableToAddAllModsBody": "模组插槽不足，无法装下 {{mods}}。",
     "UnlockItem": "取消固定物品",
@@ -1291,39 +1293,28 @@
     "SelectWishlistPerks": "预览愿望单特性"
   },
   "Stats": {
-    "CrouchingSpeed": "蹲伏移动速度",
     "Custom": "自定义总和",
     "CustomDesc": "所选基础属性的自定义总和，未计入模组或大师杰作。可在设置里配置自定义总和所包含的属性。",
-    "DamageResistance": "PvE伤害减免",
     "Discipline": "训练",
     "DropLevel": "账户光等",
     "DropLevelExplanation1": "账户光等是计算奖励包裹提升光等时的基准值。",
     "DropLevelExplanation2": "账户光等取决于每个装备栏最高光等的物品，而不考虑装备的职业要求或只能同时装备一件异域护甲/武器的规则。",
     "EquippableGear": "可用装备",
-    "FlinchResistance": "退缩抗性",
-    "HP": "生命值",
     "Intellect": "智慧",
     "MaxGearPower": "当前装备最大光等",
     "MaxGearPowerAll": "所有装备最高光等",
     "MaxGearPowerOneExoticRule": "当前装备最高光等\n(只装备一件异域护甲的情况下)",
-    "MetersPerSecond": "米/秒",
     "Milliseconds": "毫秒",
     "NoBonus": "无加成",
     "NotApplicable": "不可用",
     "OfMaxRoll": "最大下拉范围{{range}}",
     "PercentHelp": "点击获取更多关于品质属性的信息。",
-    "Percentage": "%",
     "Prestige": "威望等级: {{level}}\n{{exp}}xp 于5明亮之尘之前。",
     "Quality": "品质",
-    "ShieldHP": "护盾容量",
-    "StrafingSpeed": "侧向移动速度",
     "Strength": "力量",
     "TierProgress": "{{tier}} 阶{{statName}} (距 {{nextTier}} 阶 {{progress}}/60)",
     "TierProgress_Max": "{{tier}} 阶{{statName}} ({{progress}}/300)",
-    "TimeToFullHP": "恢复满生命值耗时",
     "Total": "总计",
-    "TotalHP": "总生命值",
-    "WalkingSpeed": "步行移动速度",
     "WeaponPart": "武器部分"
   },
   "Storage": {
@@ -1380,24 +1371,30 @@
     "Usage": "DIM 使用了此设备{{quota, humanBytes}}可用空间中的{{usage, humanBytes}}.这包括从 bungie. net 下载的命运2物品数据库。"
   },
   "StreamDeck": {
-    "Authorize": "连接应用程序",
     "Enable": "直播控制台插件",
     "Error": {
+      "Authorization": "此 Stream Deck 操作已被阻止，因为连接未获得授权。点击工具栏中的 Stream Deck 图标，并选择 “Connect Stream Deck” 以重新连接。",
       "Body": "在向 Stream Deck 插件传输数据时出现错误。请联系插件开发者。{{error}}",
       "Title": "Stream Deck 插件错误"
     },
     "FinePrint": "启用与DIM Stream Deck插件的连接。这个插件是一个独立的项目，既不是由DIM团队编写的，也不是由DIM团队支持的。",
     "Install": "安装插件",
-    "MissingAuthorization": "您必须授权 Stream Deck 应用程序连接 DIM。请在设置中点击“连接应用程序”。",
+    "Setup": {
+      "ApproveStep": "批准浏览器唤起 Stream Deck 的请求并开启本地网络访问权限。",
+      "Checking": "正在检测 Stream Deck 是否已连接并授权……",
+      "ConfirmApproval": "Stream Deck 已连接，请完成授权提示来完成设置。",
+      "Connect": "连接 Stream Deck",
+      "ConnectStep": "请选择下方连接 Stream Deck。",
+      "Help": "确认 Stream Deck 正在运行，并且已安装 DIM 插件。在浏览器的网站权限设置里，允许 DIM 访问本地网络，然后再试一次。",
+      "OpenApp": "打开 Stream Deck 并安装 DIM 插件。",
+      "Retry": "重试",
+      "Title": "连接 Stream Deck",
+      "outdated": "你当前插件版本为 {{version}}，请更新至 {{minimum}} 或更高版本后重试。",
+      "unreachable": "DIM 无法连接到此电脑上的 Stream Deck 插件。",
+      "waiting": "正在等待连接授权……"
+    },
     "Tooltip": {
-      "Application": "Stream Deck 应用程序",
-      "AuthRequired": "点击此按钮或在设置中点击“连接应用程序”。",
-      "Error": "您的 Stream Deck 插件已不受支持，请更新到最新版本。此插件的最低版本要求：",
-      "ErrorConnection": "如果您已经在使用最新版本，请检查某些浏览器扩展是否正在阻止连接。",
-      "ExtensionIssue": "扩展问题",
-      "Plugin": "插件",
-      "Title": "DIM Stream Deck 插件",
-      "Version": "版本："
+      "Title": "DIM Stream Deck 插件"
     }
   },
   "StripSockets": {

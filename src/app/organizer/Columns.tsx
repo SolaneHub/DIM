@@ -7,7 +7,6 @@ import { SpecialtyModSlotIcon } from 'app/dim-ui/SpecialtyModSlotIcon';
 import { I18nKey, t, tl } from 'app/i18next-t';
 import ItemIcon, { DefItemIcon } from 'app/inventory/ItemIcon';
 import ItemPopupTrigger from 'app/inventory/ItemPopupTrigger';
-import TagIcon from 'app/inventory/TagIcon';
 import { TagValue, tagConfig } from 'app/inventory/dim-item-info';
 import { D1Item, DimItem, DimSocket, DimStat } from 'app/inventory/item-types';
 import { storesSelector } from 'app/inventory/selectors';
@@ -15,6 +14,7 @@ import { isHarmonizable } from 'app/inventory/store/deepsight';
 import { getEvent, getSeason } from 'app/inventory/store/season';
 import { getStatSortOrder } from 'app/inventory/store/stats';
 import { getStore } from 'app/inventory/stores-helpers';
+import ItemTagSelector from 'app/item-popup/ItemTagSelector';
 import { KillTrackerInfo } from 'app/item-popup/KillTracker';
 import NotesArea from 'app/item-popup/NotesArea';
 import { DimPlugTooltip } from 'app/item-popup/PlugTooltip';
@@ -314,7 +314,7 @@ export function getColumns(
         csv: destinyVersion === 2 ? 'Power' : 'Light',
         className: styles.centered,
         headerClassName: styles.centered,
-        header: <AppIcon icon={powerIndicatorIcon} />,
+        header: <AppIcon title={t('Organizer.Columns.Power')} icon={powerIndicatorIcon} />,
         dropdownLabel: t('Organizer.Columns.Power'),
         value: (item) => item.power,
         defaultSort: SortDirection.DESC,
@@ -365,23 +365,25 @@ export function getColumns(
       }),
     c({
       id: 'locked',
-      header: <AppIcon icon={lockIcon} />,
+      header: <AppIcon title={t('Organizer.Columns.Locked')} icon={lockIcon} />,
       csv: 'Locked',
       className: styles.centered,
       headerClassName: styles.centered,
       dropdownLabel: t('Organizer.Columns.Locked'),
       value: (i) => i.locked,
-      cell: (value) => (value ? <AppIcon icon={lockIcon} /> : undefined),
+      cell: (value) =>
+        value ? <AppIcon title={t('Organizer.Columns.Locked')} icon={lockIcon} /> : undefined,
       defaultSort: SortDirection.DESC,
       filter: (value) => `${value ? '' : '-'}is:locked`,
     }),
     c({
       id: 'tag',
       header: t('Organizer.Columns.Tag'),
-      className: styles.centered,
+      className: styles.tag,
       headerClassName: styles.centered,
       value: (item) => getTag(item) ?? '',
-      cell: (value) => value && <TagIcon tag={value} />,
+      cell: (_val, item) =>
+        item.taggable && <ItemTagSelector item={item} hideKeys hideButtonLabel />,
       sort: compareBy((tag) => (tag && tag in tagConfig ? tagConfig[tag].sortOrder : 1000)),
       filter: (value) => `tag:${value || 'none'}`,
       csv: (value) => ['Tag', value || undefined],
@@ -393,7 +395,7 @@ export function getColumns(
       headerClassName: styles.centered,
       defaultSort: SortDirection.DESC,
       value: (item) => item.holofoil,
-      cell: (value) => value && <AppIcon icon={faCheck} />,
+      cell: (value) => value && <AppIcon title={t('Organizer.Columns.Holofoil')} icon={faCheck} />,
       filter: (value) => `${value ? '' : '-'}is:holofoil`,
       csv: 'Holofoil',
     }),
@@ -422,7 +424,7 @@ export function getColumns(
       !isSpreadsheet &&
       c({
         id: 'wishList',
-        header: <AppIcon icon={thumbsUpIcon} />,
+        header: <AppIcon title={t('Organizer.Columns.WishList')} icon={thumbsUpIcon} />,
         dropdownLabel: t('Organizer.Columns.WishList'),
         className: styles.centered,
         headerClassName: styles.centered,
@@ -433,6 +435,7 @@ export function getColumns(
         cell: (value) =>
           value !== undefined ? (
             <AppIcon
+              title={value ? t('Item.ThumbsUp') : t('Item.ThumbsDown')}
               icon={value ? thumbsUpIcon : thumbsDownIcon}
               className={value ? styles.positive : styles.negative}
             />
@@ -507,10 +510,11 @@ export function getColumns(
         csv: (value) => ['Seasonal Mod', value ?? ''],
       }),
     destinyVersion === 1 &&
-      c({
+      c<number>({
         id: 'percentComplete',
         header: t('Organizer.Columns.PercentComplete'),
-        csv: '% Leveled',
+        // A whole-number percent, like the other percentages in the CSV
+        csv: (_value, item) => ['% Leveled', Math.round(item.percentComplete * 100)],
         value: (item) => item.percentComplete,
         cell: (value) => percent(value),
         filter: (value) => `percentage:>=${value}`,
@@ -528,8 +532,7 @@ export function getColumns(
           ),
         filter: (_val, item) =>
           item.breakerType
-            ? // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
-              `breaker:${breakerTypeNames[item.breakerType.hash as BreakerTypeHashes]}`
+            ? `breaker:${breakerTypeNames[item.breakerType.hash as BreakerTypeHashes]}`
             : undefined,
       }),
     destinyVersion === 2 &&

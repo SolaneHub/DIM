@@ -1,5 +1,62 @@
 ## Next
 
+* Added missing labels to icons and icon buttons for screen readers.
+* Tooltips now open when you move keyboard focus to them.
+* Screen readers now say why the loadout Save buttons and the wish list Add button are disabled.
+* In-game loadout tiles, vendor items in loadouts and Strip Sockets plugs can now be used with a keyboard and have names for screen readers.
+* Screen readers now say where move and pull buttons send items, and name tuned and Artifice stats.
+* More icons now have names for screen readers.
+
+## 8.156.0 <span class="changelog-date">(2026-12-27)</span>
+
+* Fixed cases where the search results sheet could show every item when there was no search.
+* Fixed the duplicate perks search filters on iOS 16.
+* Fixed the refresh icon wobbling while it spins.
+* Fixed searches ending in `or` or `and` being treated as valid, which could make the compare view show unrelated items.
+* Changes that haven't been saved to DIM Sync yet no longer briefly disappear when your profile reloads or another change is rejected.
+
+## 8.155.0 <span class="changelog-date">(2026-12-20)</span>
+
+* Fixed an issue where the Progress page could show extra dungeons as completed.
+* Search autocomplete now matches inside filter values (e.g. `is:gun` suggests `is:shotgun`), and gets less confused by words typed after a complete filter.
+* Fixed a crash in Records collections when the game adds new collectibles.
+* Fixed vendor pages showing an error when opened directly from a link or bookmark.
+* Fixed exporting D1 weapons and armor to CSV, which had been failing.
+
+## 8.154.0 <span class="changelog-date">(2026-12-14)</span>
+
+* Perk and keyword searches are faster on large inventories.
+* Settings dropdowns now have accessible names and can be focused by clicking their labels.
+* Subvendor popups such as Focused Decoding now show gear for the selected character’s class.
+* Added regression tests for Bungie sign-in state validation.
+* Fixed a false “Better stats available” warning for loadouts with negative stats.
+* Quoted searches like `exactperk:"onslau` now suggest matching perks.
+* Add Dungeon weekly challenge info to Progress
+* Improved Organizer performance when selecting large numbers of items.
+* Fixed an issue where a failed CSV import could still apply some tags and notes.
+* Fixed Shift-click selection in Organizer after filtering out the previously selected item.
+* Fixed an issue where valid loadout searches could fail to save or disappear from search history.
+* Fixed an issue where an extra closing parenthesis could cause part of a search to be ignored.
+* Fixed an issue where saving a search could change its results by removing necessary quotes.
+
+## 8.153.0 <span class="changelog-date">(2026-11-30)</span>
+
+* The Tag column in the Organizer can now be clicked to change an item's tag.
+
+## 8.152.0 <span class="changelog-date">(2026-11-23)</span>
+
+* Added Any 2-Piece and Any 4-Piece set bonus support to Loadout Optimizer.
+
+## 8.151.0 <span class="changelog-date">(2026-11-15)</span>
+
+## 8.150.0 <span class="changelog-date">(2026-11-08)</span>
+
+* Compare opened from an Adept, Timelost, or Harrowed weapon now includes its ordinary version.
+* Improved Stream Deck connection setup with step-by-step instructions and clearer error notifications.
+* Added Stream Deck loadout browsing support and richer item display metadata.
+
+## 8.149.0 <span class="changelog-date">(2026-11-01)</span>
+
 ## 8.148.0 <span class="changelog-date">(2026-10-25)</span>
 
 ## 8.147.0 <span class="changelog-date">(2026-10-18)</span>

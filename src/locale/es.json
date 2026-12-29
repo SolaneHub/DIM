@@ -684,6 +684,9 @@
     "AlwaysAutoMods": "Los modificadores Artificiosos y de Ajuste siempre serán elegidos automáticamente.",
     "AnyExotic": "Cualquier Exótico",
     "AnyExoticDescription": "Las equipaciones deben contener un exótico, pero cualquier exótico servirá.",
+    "AnySetBonus": "Cualquier Bonificación de Conjunto",
+    "AnySetBonusDescription": "Requiere una bonificación de {{pieces}} de cualquier conjunto de armadura único.",
+    "AnySetBonusSelection": "Cualquier de {{pieces}} piezas",
     "Artifice": "Artificiosa",
     "AssumeMasterwork": "Asumir Obra Maestra",
     "AssumeMasterworkOptions": {
@@ -761,7 +764,6 @@
     "StatMin": "Min",
     "StatRangeTooltip": "Con la configuración actual de min/max, existen equipaciones que tienen de {{min}} a {{max}} puntos en esta estadística. Haz doble clic para configurar el min a {{max}}.",
     "StatTotal": "Total: {{total}}",
-    "TierNumber": "N{{tier}}",
     "UnableToAddAllMods": "No se pudieron añadir todos los modificadores.",
     "UnableToAddAllModsBody": "No había suficientes ranuras disponibles para modificadores que encajaran {{mods}}.",
     "UnlockItem": "Desanclar objeto",
@@ -1323,39 +1325,28 @@
     "SelectWishlistPerks": "Previsualizar Ventajas de Lista de Deseos"
   },
   "Stats": {
-    "CrouchingSpeed": "Agachado",
     "Custom": "Total Personalizado",
     "CustomDesc": "Total personalizado de estadísticas base seleccionadas, ignorando modificadores u obras maestras. Visita Ajustes para configurar cuales estadísticas están incluidas.",
-    "DamageResistance": "Resistencia a Daño JcE",
     "Discipline": "Disciplina",
     "DropLevel": "Poder de la Cuenta",
     "DropLevelExplanation1": "El Poder de la Cuenta es el nivel del poder base cuando se calcula el nivel incrementado de las recompensas.",
     "DropLevelExplanation2": "El Poder de la Cuenta usa el nivel más alto en cada ranura, independientemente de la Clase o de la regla del \"Exótico Único\".",
     "EquippableGear": "Equipo Equipable",
-    "FlinchResistance": "Resistencia a Estremecimiento",
-    "HP": "PV",
     "Intellect": "Intelecto",
     "MaxGearPower": "Poder Máximo del equipamiento equipable",
     "MaxGearPowerAll": "Poder Máximo de todo el equipamiento",
     "MaxGearPowerOneExoticRule": "Poder Máximo de equipo equipable\n(sólo una pieza de armadura Exótica equipada)",
-    "MetersPerSecond": "m/s",
     "Milliseconds": "ms",
     "NoBonus": "Sin Bonificación",
     "NotApplicable": "No Aplicable",
     "OfMaxRoll": "{{range}} del máximo posible de tiradas",
     "PercentHelp": "Haz clic para más información de lo que es la Calidad de Estadísticas.",
-    "Percentage": "%",
     "Prestige": "Nivel de Prestigio: {{level}}\n{{exp}}xp para 5 motas de luz.",
     "Quality": "Calidad de las estadísticas",
-    "ShieldHP": "PV Escudo",
-    "StrafingSpeed": "Movimiento lateral",
     "Strength": "Fuerza",
     "TierProgress": "N{{tier}} {{statName}} ({{progress}}/60 para N{{nextTier}})\n",
     "TierProgress_Max": "N{{tier}} {{statName}} ({{progress}}/300)\n",
-    "TimeToFullHP": "Tiempo hasta PV Completos",
     "Total": "Total",
-    "TotalHP": "PV Totales",
-    "WalkingSpeed": "Caminando",
     "WeaponPart": "Partes de Armas"
   },
   "Storage": {
@@ -1413,24 +1404,30 @@
     "Usage": "DIM está usando {{usage, humanBytes}} de {{quota, humanBytes}} disponibles para ello en este dispositivo. Esto incluye las bases de datos de objetos de Destiny descargados de Bungie.net."
   },
   "StreamDeck": {
-    "Authorize": "Conectar aplicación",
     "Enable": "Complemento Stream Deck",
     "Error": {
+      "Authorization": "Esta acción de la Stream Deck fue bloqueada porque la conexión no está autorizada. Haz clic en el icono de la barra de tareas de Stream Deck y elige Conectar Stream Deck para reconectar.",
       "Body": "Hubo un error enviando los datos al complemento de Stream Deck. Por favor contacta con el desarrollador del plugin. {{error}}",
       "Title": "Error del Complemento de Stream Deck"
     },
     "FinePrint": "Habilita la conexión con el complemento de DIM Stream Deck. Este complemento es un proyecto separado que no está escrito ni respaldado por el equipo de DIM.",
     "Install": "Instalar complemento",
-    "MissingAuthorization": "Debes autorizar la aplicación Stream Deck para conectar con DIM. Ve a configuración y haz clic en \"Conectar aplicación\".",
+    "Setup": {
+      "ApproveStep": "Aprueba las peticiones del navegador para abrir Stream Deck y permitir acceso a la red local.",
+      "Checking": "Comprobando si Stream Deck está conectado y autorizado…",
+      "ConfirmApproval": "Stream Deck está conectado. Completa las peticiones de aprobación para terminar la configuración.",
+      "Connect": "Conectar Stream Deck",
+      "ConnectStep": "Elige Conectar Stream Deck debajo.",
+      "Help": "Asegúrate de que Stream Deck está funcionando y el complemento de DIM esté instalado. En los permisos del sitio de tu navegador, permite acceso a red local para DIM, luego inténtalo de nuevo.",
+      "OpenApp": "Abre Stream Deck e instala el complemento de DIM.",
+      "Retry": "Inténtalo de nuevo",
+      "Title": "Conectar Stream Deck",
+      "outdated": "Tu complemento está en la versión {{version}}. Actualízalo a {{minimum}} o reciente, luego inténtalo de nuevo.",
+      "unreachable": "DIM no se pudo conectar al complemento de Stream Deck en este ordenador.",
+      "waiting": "Esperando aprobación de la conexión…"
+    },
     "Tooltip": {
-      "Application": "Aplicación Stream Deck",
-      "AuthRequired": "Haga clic en este botón o ve a configuración y haz clic en \"Conectar aplicación\".",
-      "Error": "Tu complemento Stream Deck ya no tiene soporte. Por favor actualiza a la última versión. Este complemento requiere al menos:",
-      "ErrorConnection": "Si ya estás usando la última versión, comprueba si alguna extensión de navegador está bloqueando la conexión.",
-      "ExtensionIssue": "Problema con las Extensiones",
-      "Plugin": "Complemento",
-      "Title": "Complemento DIM para Stream Deck",
-      "Version": "Versión:"
+      "Title": "Complemento DIM para Stream Deck"
     }
   },
   "StripSockets": {

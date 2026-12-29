@@ -684,6 +684,9 @@
     "AlwaysAutoMods": "Kunstvoll- und Tuning-Mods werden immer automatisch gewählt.",
     "AnyExotic": "Irgendein Exotik",
     "AnyExoticDescription": "Sets müssen einen exotischen Gegenstand beinhalten, es ist aber egal welchen.",
+    "AnySetBonus": "Irgendein Set-Bonus",
+    "AnySetBonusDescription": "Erfordert einen {{pieces}}-Stückbonus von jedem einzelnen Rüstungsset.",
+    "AnySetBonusSelection": "Jegliche {{pieces}}-Stück",
     "Artifice": "Kunstvoll",
     "AssumeMasterwork": "Als Meisterwerk ansehen",
     "AssumeMasterworkOptions": {
@@ -761,7 +764,6 @@
     "StatMin": "Min",
     "StatRangeTooltip": "Mit der aktuellen Min/Max-Einstellung sind Loadouts vorhanden, die {{min}} zu {{max}} Punkte in diesem Stat haben. Doppelklicken, um Min auf {{max}} zu setzen.",
     "StatTotal": "Gesamt: {{total}}",
-    "TierNumber": "T{{tier}}",
     "UnableToAddAllMods": "Nicht in der Lage, alle Mods hinzuzufügen.",
     "UnableToAddAllModsBody": "Es waren nicht genügend Mod-Slots verfügbar für {{mods}}.",
     "UnlockItem": "Abpinnen",
@@ -1323,39 +1325,28 @@
     "SelectWishlistPerks": "Vorschau der Wunschlisten-Perks"
   },
   "Stats": {
-    "CrouchingSpeed": "Schleichen",
     "Custom": "Ben.-def. Summe",
     "CustomDesc": "Benutzerdefinierte Summe der ausgewählten Basis-Stats, Mods oder Meisterwerke. Gehe in die Einstellungen, um zu konfigurieren, welche Stats enthalten sind.",
-    "DamageResistance": "PvE-Schaden-Widerstand",
     "Discipline": "Disziplin",
     "DropLevel": "Account Power",
     "DropLevelExplanation1": "Account Power ist das aktuelle Basislevel bei der Berechnung des erhöhten Levels von Mächtiger- und Spitzen-Belohnungen.",
     "DropLevelExplanation2": "Account Power verwendet den höchsten Level Gegenstand in jedem Slot, unabhängig von der gewünschten Klasse oder der \"Ein Exotik\"-Regel.",
     "EquippableGear": "Ausrüstbare Ausrüstung",
-    "FlinchResistance": "Zurückweichen-Widerstand",
-    "HP": "LP",
     "Intellect": "Intellekt",
     "MaxGearPower": "Maximale Power ausrüstbarer Gegenstände",
     "MaxGearPowerAll": "Maximale Power aller Gegenstände",
     "MaxGearPowerOneExoticRule": "Maximale Stärke der ausrüstbaren Ausrüstung\n(nur eine exotische Rüstung ausgerüstet)",
-    "MetersPerSecond": "m/s",
     "Milliseconds": "ms",
     "NoBonus": "Kein Bonus",
     "NotApplicable": "N/V",
     "OfMaxRoll": "{{range}} des max. Rolls",
     "PercentHelp": "Klicke um mehr Informationen über die Stats-Qualität zu erhalten.",
-    "Percentage": "%",
     "Prestige": "Prestige Level: {{level}}\n{{exp}}xp bis 5 Lichtpartikel.",
     "Quality": "Stats-Qualität",
-    "ShieldHP": "Schild-HP",
-    "StrafingSpeed": "Seitwärts",
     "Strength": "Stärke",
     "TierProgress": "T{{tier}} {{statName}} ({{progress}}/60 für T{{nextTier}})\n",
     "TierProgress_Max": "T{{tier}} {{statName}} ({{progress}}/300)\n",
-    "TimeToFullHP": "Zeit bis volle LP",
     "Total": "Gesamt",
-    "TotalHP": "Gesamt-LP",
-    "WalkingSpeed": "Gehen",
     "WeaponPart": "Waffenteil"
   },
   "Storage": {
@@ -1413,24 +1404,30 @@
     "Usage": "DIM benutzt insgesamt {{usage, humanBytes}} von {{quota, humanBytes}}, auf diesem Gerät. Das beinhaltet die heruntergeladene Destiny-Datenbank von Bungie.net."
   },
   "StreamDeck": {
-    "Authorize": "Anwendung verbinden",
     "Enable": "Stream Deck Plugin",
     "Error": {
+      "Authorization": "Diese Stream-Deck-Aktion wurde blockiert, da die Verbindung nicht autorisiert ist. Klicke auf das Stream Deck Symbol in der Symbolleiste und wähle Stream Deck verbinden, um wieder zu verbinden.",
       "Body": "Beim Senden der Daten an das Stream-Deck-Plugin ist ein Fehler aufgetreten. Bitte kontaktieren Sie den Plugin Entwickler. {{error}}",
       "Title": "Stream-Deck-Plugin-Fehler"
     },
     "FinePrint": "Aktiviere die Verbindung mit dem DIM Stream Deck Plugin. Dieses Plugin ist ein separates Projekt, das weder vom DIM-Team geschrieben noch unterstützt wird.",
     "Install": "Plugin installieren",
-    "MissingAuthorization": "Du musst die Stream Deck App autorisieren, um sie mit DIM zu verbinden. Gehe zu den Einstellungen und klicke auf \"Anwendung verbinden\".",
+    "Setup": {
+      "ApproveStep": "Bestätige Browseranfragen, um Stream Deck zu öffnen und Zugriff auf lokales Netzwerk zu ermöglichen.",
+      "Checking": "Prüfe, ob Stream Deck verbunden und autorisiert ist…",
+      "ConfirmApproval": "Stream Deck ist verbunden. Vervollständige die Genehmigungsanfragen, um die Einrichtung abzuschließen.",
+      "Connect": "Stream-Deck verbinden",
+      "ConnectStep": "Wähle unten Stream-Deck verbinden.",
+      "Help": "Stelle sicher, dass Stream Deck läuft und das DIM-Plugin installiert ist. In den Berechtigungen Deines Browsers, erlaube lokale Netzwerkzugriff für DIM, dann versuche es erneut.",
+      "OpenApp": "Öffne Stream Deck und installiere das DIM Plugin.",
+      "Retry": "Erneut versuchen",
+      "Title": "Stream-Deck verbinden",
+      "outdated": "Dein Plugin ist Version {{version}}. Aktualisiere es auf {{minimum}} oder neuer, dann versuche es erneut.",
+      "unreachable": "DIM konnte sich nicht mit dem Stream Deck Plugin auf diesem Computer verbinden.",
+      "waiting": "Warte auf die Genehmigung der Verbindung…"
+    },
     "Tooltip": {
-      "Application": "Stream Deck Anwendung",
-      "AuthRequired": "Klicke auf diese Schaltfläche oder gehe zu den Einstellungen und klicke auf \"Anwendung verbinden\".",
-      "Error": "Dein Stream Deck Plugin wird nicht länger unterstützt. Bitte aktualisiere sie auf die neueste Version. Dieses Plugin erfordert mindestens:",
-      "ErrorConnection": "Wenn du bereits die neueste Version verwendest, überprüfe, ob eine Browser-Erweiterung die Verbindung blockiert.",
-      "ExtensionIssue": "Problem mit Erweiterung",
-      "Plugin": "Plugin",
-      "Title": "DIM Stream Deck Plugin",
-      "Version": "Version:"
+      "Title": "DIM Stream Deck Plugin"
     }
   },
   "StripSockets": {

@@ -15,7 +15,7 @@ function Socials() {
         <div key={account} className={styles.timeline}>
           <iframe
             allowFullScreen
-            sandbox="allow-top-navigation allow-scripts allow-popups allow-popups-to-escape-sandbox"
+            sandbox="allow-top-navigation-by-user-activation allow-scripts allow-popups allow-popups-to-escape-sandbox"
             src={`https://www.mastofeed.com/apiv2/feed?userurl=${encodeURIComponent(
               account,
             )}&theme=dark&size=100&header=false&replies=false&boosts=true`}
@@ -99,15 +99,15 @@ export default function ErrorPanel({
         <div className={styles.links}>
           {!ourFault && (
             <ExternalLink href={bungieHelpLink} className="dim-button">
-              <AppIcon icon={mastodonIcon} /> {bungieHelpAccount}
+              <AppIcon ariaHidden icon={mastodonIcon} /> {bungieHelpAccount}
             </ExternalLink>
           )}
           <ExternalLink href={troubleshootingLink} className="dim-button">
-            <AppIcon icon={helpIcon} /> {t('ErrorPanel.Troubleshooting')}
+            <AppIcon ariaHidden icon={helpIcon} /> {t('ErrorPanel.Troubleshooting')}
           </ExternalLink>
           {showReload && (
             <div className="dim-button" onClick={() => window.location.reload()}>
-              <AppIcon icon={refreshIcon} /> Reload
+              <AppIcon ariaHidden icon={refreshIcon} /> Reload
             </div>
           )}
         </div>
